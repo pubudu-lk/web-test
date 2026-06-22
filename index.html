@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legacy Roleplay | Sri Lanka's #1 FiveM Style MTA:SA Experience</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/img/logoN.png">
+  <link rel="shortcut icon" type="image/png" href="assets/img/logoN.png">
+  <link rel="apple-touch-icon" href="assets/img/logoN.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&family=Exo+2:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Keep the browser from restoring an old scroll position on reload.
+       The loader script (script.js) is responsible for scrolling to the
+       right place (top, or a requested #section) once loading finishes. -->
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+  </script>
+</head>
+
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="scanlines"></div>
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Loading Screen -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo-ring">
+        <div class="loader-logo-glow"></div>
+        <svg class="loader-ring-svg" viewBox="0 0 120 120">
+          <circle class="loader-ring-track" cx="60" cy="60" r="54"></circle>
+          <circle class="loader-ring-fg" id="loaderRingFg" cx="60" cy="60" r="54"></circle>
+        </svg>
+        <img src="assets/img/devlogo.png" alt="Legacy Dev Team" class="loader-logo-img">
+      </div>
+      <div class="loader-brand">LEGACY <span>ROLEPLAY</span></div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar" id="loaderBar"></div>
+      </div>
+      <div class="loader-meta-row">
+        <span class="loader-text" id="loaderText">Initializing...</span>
+        <span class="loader-percent" id="loaderPercent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close">✕</button>
+    <a href="#home">Home</a>
+    <a href="#join">Join Server</a>
+    <a href="#applications">Apply Now</a>
+    <a href="#follow">Follow Us</a>
+    <a href="#about">About Us</a>
+    <a href="#supporters">Supporters</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#rules">Rules</a>
+    <a href="#team">Our Team</a>
+    <a href="#partners">Partners</a>
+    <a href="#" id="mobileStatusBtn">Check Status</a>
+  </div>
+
+  <!-- ══════════════════════════ NAV ══════════════════════════ -->
+  <nav id="navbar">
+    <a href="#home" class="nav-logo">
+      <img src="assets/img/logoN.png" alt="Legacy Roleplay Logo" class="nav-logo-img">
+      <span class="nav-logo-text">LEGACY<span class="nav-logo-accent">ROLEPLAY</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#applications">Applications</a></li>
+      <li><a href="#join">Join</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#rules">Rules</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#partners">Partners</a></li>
+      <li><a href="#supporters">Supporters</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li>
+        <a href="mtasa://51.79.163.234:22003" class="nav-btn nav-btn-connect" target="_blank">
+          <i class="fas fa-plug"></i> Connect Now
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-btn nav-btn-status" id="navStatusBtn">
+          <i class="fas fa-circle-dot"></i> Contact
+        </a>
+      </li>
+    </ul>
+    <div class="ham" id="hamBtn">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════ HOME ══════════════════════════ -->
+  <section id="home">
+    <div class="hero-video-container">
+      <video id="heroVideo" class="hero-video" autoplay muted loop playsinline poster="assets/img/Lagacy.png">
+        <source src="assets/img/video/video.mp4" type="video/mp4">
+      </video>
+      <div class="hero-video-overlay"></div>
+    </div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        SERVER ONLINE · SRI LANKA'S #1 FiveM Style RP
+      </div>
+      <p class="hero-sub">The Most Advanced <em>Sri Lankan FiveM Style RP</em> Experience where every choice shapes your destiny.
+      </p>
+      <div class="hero-btns">
+        <a href="mtasa://51.79.163.234:22003" class="btn-primary"><i class="fas fa-gamepad"></i> Connect Now</a>
+        <a href="https://discord.gg/6U53TSn4ud" target="_blank" class="btn-secondary"><i class="fab fa-discord"></i>
+          Join Discord</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-value"><span id="online_now" data-target="0">50+</span></div>
+          <div class="stat-label">Online Now</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value"><span id="registered_count" data-target="1000">1000+</span></div>
+          <div class="stat-label">Registered</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value"><span data-target="15">15</span>+</div>
+          <div class="stat-label">Custom Jobs</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value"><span data-target="95">95</span>%</div>
+          <div class="stat-label">Uptime</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value"><span id="staff_count" data-target="20">20</span></div>
+          <div class="stat-label">Staff</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Video Controller Bar -->
+    <div class="video-controller" id="videoController">
+      <div class="vc-inner">
+        <button class="vc-btn" id="vcPlayBtn" title="Play / Pause"><i class="fas fa-pause"></i></button>
+        <button class="vc-btn" id="vcMuteBtn" title="Mute / Unmute"><i class="fas fa-volume-up"></i></button>
+        <div class="vc-volume-wrap">
+          <input type="range" id="vcVolumeSlider" class="vc-volume-slider" min="0" max="1" step="0.01" value="0.3">
+        </div>
+        <span class="vc-time" id="vcTime">0:00 / 0:00</span>
+        <span class="vc-status" id="vcStatus">● LIVE</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="glow-line"></div>
+
+  <!-- ══════════════════════════ ABOUT US ══════════════════════════ -->
+  <section id="about" style="background:var(--black)">
+    <div class="container">
+      <div class="reveal" style="text-align:center;margin-bottom:60px">
+        <div class="section-label" style="justify-content:center">OUR STORY</div>
+        <div class="section-title">ABOUT <span>US</span></div>
+        <p class="section-sub" style="margin:12px auto 0;text-align:center;max-width:600px">Developed by the Legacy Dev
+          Team — born in Sri Lanka, built for the world.</p>
+      </div>
+
+      <!-- About Hero Banner -->
+      <div class="about-hero reveal">
+        <div class="about-hero-inner">
+          <div class="about-logo-wrap">
+            <img src="assets/img/devlogo.png" alt="Legacy Dev Team" class="about-logo-img">
+          </div>
+          <div class="about-hero-text">
+            <h2 class="about-main-title">LEGACY <span>ROLEPLAY</span></h2>
+            <p class="about-tagline">Developed by <strong style="color:var(--neon)">Legacy Dev Team</strong></p>
+            <p class="about-desc">Legacy Roleplay is Sri Lanka's most advanced software development collective,
+              meticulously crafted from the ground up by our passionate local development team. What started as a vision
+              to bring world-class development to South Asia has grown into a thriving ecosystem of innovators,
+              strategists, and community builders.</p>
+            <p class="about-desc">Every script, every system, every design decision is made in-house — no shortcuts, no
+              off-the-shelf solutions. We build Legacy Roleplay the way great things are built: with dedication,
+              iteration, and a relentless commitment to our players.</p>
+            <div class="about-badges">
+              <span class="about-badge"><i class="fas fa-flag"></i> FiveM Style</span>
+              <span class="about-badge"><i class="fas fa-code"></i> Custom Script & MLO</span>
+              <span class="about-badge"><i class="fas fa-users"></i> Community First</span>
+              <span class="about-badge"><i class="fas fa-gem"></i> Premium Scripts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pillars -->
+      <div class="about-pillars">
+        <div class="about-pillar reveal">
+          <div class="about-pillar-icon"><i class="fas fa-shield-halved"></i></div>
+          <h3 class="about-pillar-title">Our Mission</h3>
+          <p class="about-pillar-desc">To create the most immersive, fair, and story-driven roleplay experience
+            available in Sri Lanka — where every player's narrative matters and every decision has consequence.</p>
+        </div>
+        <div class="about-pillar reveal">
+          <div class="about-pillar-icon"><i class="fas fa-eye"></i></div>
+          <h3 class="about-pillar-title">Our Vision</h3>
+          <p class="about-pillar-desc">To be recognised across South Asia as the benchmark for quality MTA:SA roleplay,
+            and to build a community that represents the creativity and passion of Sri Lankan gamers on a global stage.
+          </p>
+        </div>
+        <div class="about-pillar reveal">
+          <div class="about-pillar-icon"><i class="fas fa-heart"></i></div>
+          <h3 class="about-pillar-title">Our Values</h3>
+          <p class="about-pillar-desc">Respect, creativity, and integrity form the foundation of everything we do. We
+            hold our staff and players to the same standard — fairness above all, roleplay before all else.</p>
+        </div>
+        <div class="about-pillar reveal">
+          <div class="about-pillar-icon"><i class="fas fa-rocket"></i></div>
+          <h3 class="about-pillar-title">Our Dev Team</h3>
+          <p class="about-pillar-desc">Legacy Roleplay is powered entirely by our volunteer dev team — skilled Sri
+            Lankan developers who contribute their expertise to build something extraordinary for the community they
+            love.</p>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="about-timeline reveal">
+        <h3 class="about-timeline-title">OUR <span>JOURNEY</span></h3>
+        <div class="timeline-track">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-year">2018</div>
+              <h4>The STARUP V1.0</h4>
+              <p>A small group of Sri Lankan gamers shared a dream — to build a local RP server that rivalled
+                international standards.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-year">2021</div>
+              <h4>Update V3.0 Begins</h4>
+              <p>The Legacy Dev Team assembled. Custom scripts, UI systems, and the core framework were built from
+                scratch.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-year">2024</div>
+              <h4>Community Launch V6.0</h4>
+              <p>Legacy Roleplay opened its doors to the public. Within weeks, hundreds of players had registered and
+                the community surged. with Next level FiveM style MTA SA Roleplay Experince</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-year">2025+</div>
+              <h4>Growing Strong V8.0</h4>
+              <p>1000+ registered players, active factions, and a thriving economy. The story of Legacy Roleplay is
+                still being written.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="glow-line"></div>
+
+  <!-- ══════════════════════════ APPLICATIONS ══════════════════════════ -->
+  <section id="applications" style="background:var(--dark)">
+    <div class="container">
+      <div class="reveal" style="text-align:center;margin-bottom:50px">
+        <div class="section-label" style="justify-content:center">APPLY NOW</div>
+        <div class="section-title">APPLICATIONS</div>
+        <p class="section-sub" style="margin:12px auto 0;text-align:center">Submit your application to join LEGACY
+          ROLEPLAY. All forms open in a new tab.</p>
+      </div>
+      <div class="app-cards-grid">
+        <div class="app-card reveal">
+          <img src="assets/img/crewlogo.png" alt="Crew Application" class="app-card-icon">
+          <div class="app-card-title">Crew Registration Application</div>
+          <div class="app-card-desc">Want to start or formally register your crew in LEGACY ROLEPLAY? Submit your crew
+            application with your roster and territory request.</div>
+          <button
+            onclick="window.open('https://discord.com/channels/1010425025536458793/1428984177415553095/1428985030960484484', '_blank')"
+            class="app-card-btn"
+            style="border-radius:50px;width:100%;justify-content:center;border:none;cursor:pointer;">
+            Open Ticket
+          </button>
+        </div>
+        <div class="app-card reveal">
+          <img src="assets/img/pdlogo.png" alt="PD Application" class="app-card-icon">
+          <div class="app-card-title">Police Department Application</div>
+          <div class="app-card-desc">Serve and protect as a member of the LEGACY ROLEPLAY Police Department. Uphold the
+            law and maintain order in the roleplay.</div>
+          <button
+            onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLScCrbO8fk-cIIrHdlt7xxVDACtt-cpG9rkCyNA61mfyHJ85Sw/viewform?usp=dialog', '_blank')"
+            class="app-card-btn"
+            style="border-radius:50px;width:100%;justify-content:center;border:none;cursor:pointer;">
+            Apply Now
+        </button>
+        </div>
+        <div class="app-card reveal">
+          <img src="assets/img/mclogo.png" alt="MC Application" class="app-card-icon">
+          <div class="app-card-title">Mechanic Application</div>
+          <div class="app-card-desc">Apply to become a member of the LEGACY ROLEPLAY Mechanic Department. Show us your
+            commitment to quality roleplay and community standards.</div>
+          <button  
+            onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLScmyH3QJuEcSf1I_C54lIAp_Wf8kjPGTook89xNiJVxbUe-gg/viewform?usp=dialog', '_blank')"
+            class="app-card-btn"
+            style="border-radius:50px;width:100%;justify-content:center;border:none;cursor:pointer;">
+            Apply Now
+        </button>
+        </div>
+        <div class="app-card reveal">
+          <img src="assets/img/mdlogo.png" alt="MD Application" class="app-card-icon">
+          <div class="app-card-title">Medic Department Application</div>
+          <div class="app-card-desc">Join the Medical Department as a paramedic or surgeon. Help keep citizens of LEGACY
+            ROLEPLAY alive and healthy on duty.</div>
+          <button
+            onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSf_2x9anE1CpXNsPOTcPu7niMFsGHiZ1_7R-35W17AXK4V3lA/viewform?usp=dialog', '_blank')"
+            class="app-card-btn"
+            style="border-radius:50px;width:100%;justify-content:center;border:none;cursor:pointer;">
+            Apply Now
+        </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="glow-line"></div>
+
+  <!-- ══════════════════════════ FOLLOW THE DEV TEAM ══════════════════════════ -->
+  <section id="follow" style="background:var(--black)">
+    <div class="container">
+      <div class="reveal" style="text-align:center;margin-bottom:50px">
+        <div class="section-label" style="justify-content:center">ON AIR</div>
+        <div class="section-title">FOLLOW THE <span>DEV TEAM</span></div>
+        <p class="section-sub" style="margin:12px auto 0;text-align:center;max-width:560px">
+          Behind-the-scenes builds, RP highlights, and update previews — straight from the people building Legacy
+          Roleplay. Tap in on YouTube and TikTok.
+        </p>
+      </div>
+
+      <div class="follow-grid">
+
+        <!-- YouTube Channel Card -->
+        <div class="follow-card follow-card-yt reveal">
+          <div class="follow-card-top">
+            <div class="follow-platform-icon follow-platform-yt"><i class="fab fa-youtube"></i></div>
+            <div class="follow-live-badge"><span class="follow-live-dot"></span> NEW UPLOADS</div>
+          </div>
+          <h3 class="follow-channel-name">Legacy Dev Team</h3>
+          <p class="follow-channel-handle">@LegacyDevTeam69 · YouTube</p>
+
+          <div class="follow-quote">
+            <i class="fas fa-quote-left follow-quote-icon"></i>
+            <p>Watching the dev logs is half the fun — you actually see Legacy get built, not just the finished
+              product.</p>
+            <div class="follow-quote-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          </div>
+
+          <div class="follow-tags">
+            <span class="follow-tag"><i class="fas fa-clapperboard"></i> Dev Logs</span>
+            <span class="follow-tag"><i class="fas fa-car-burst"></i> RP Highlights</span>
+            <span class="follow-tag"><i class="fas fa-screwdriver-wrench"></i> Update Previews</span>
+          </div>
+
+          <a href="https://www.youtube.com/@LegacyDevTeam69" target="_blank" class="follow-btn follow-btn-yt">
+            <i class="fab fa-youtube"></i> Subscribe on YouTube
+          </a>
+        </div>
+
+        <!-- TikTok Channel Card -->
+        <div class="follow-card follow-card-tt reveal">
+          <div class="follow-card-top">
+            <div class="follow-platform-icon follow-platform-tt"><i class="fab fa-tiktok"></i></div>
+            <div class="follow-live-badge follow-live-badge-tt"><span class="follow-live-dot follow-live-dot-tt"></span>
+              DAILY CLIPS</div>
+          </div>
+          <h3 class="follow-channel-name">Legacy Dev Team</h3>
+          <p class="follow-channel-handle">@legacydevteam · TikTok</p>
+
+          <div class="follow-quote">
+            <i class="fas fa-quote-left follow-quote-icon"></i>
+            <p>Quick, chaotic, and exactly what's happening in-server right now. It's how I find out about new jobs
+              before anyone else.</p>
+            <div class="follow-quote-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          </div>
+
+          <div class="follow-tags">
+            <span class="follow-tag"><i class="fas fa-bolt"></i> Quick Clips</span>
+            <span class="follow-tag"><i class="fas fa-fire"></i> Trending RP</span>
+            <span class="follow-tag"><i class="fas fa-bullhorn"></i> Server News</span>
+          </div>
+
+          <a href="https://www.tiktok.com/@legacydevteam" target="_blank" class="follow-btn follow-btn-tt">
+            <i class="fab fa-tiktok"></i> Follow on TikTok
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="glow-line"></div>
+
+  <!-- ══════════════════════════ VERIFIED STREAMERS ══════════════════════════ -->
+  <section id="streamers" style="background:var(--dark)">
+    <div class="container">
+      <div class="reveal" style="text-align:center;margin-bottom:50px">
+        <div class="section-label" style="justify-content:center">CONTENT CREATORS</div>
+        <div class="section-title">VERIFIED <span>STREAMERS</span></div>
+        <p class="section-sub" style="margin:12px auto 0;text-align:center;max-width:560px">
+          Our official content creators bringing Legacy Roleplay to life on stream. Watch, follow, and support the
+          community.
+        </p>
+      </div>
+
+      <!-- Streamer Carousel -->
+      <div class="streamer-carousel-wrap reveal">
+        <button class="streamer-arrow streamer-arrow-prev" id="streamerPrev" aria-label="Previous">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="streamer-carousel-viewport" id="streamerViewport">
+          <div class="streamer-track" id="streamerTrack">
+
+            <!-- Streamer Card 1 -->
+            <div class="streamer-card">
+              <div class="streamer-card-inner">
+                <div class="streamer-live-badge"><span class="streamer-live-dot"></span> LIVE</div>
+                <div class="streamer-avatar-wrap">
+                  <img src="assets/img/streamers/streamers1.png" alt="Streamer 1" class="streamer-avatar">
+                  <div class="streamer-platform-icon streamer-yt"><i class="fab fa-youtube"></i></div>
+                </div>
+                <div class="streamer-verified"><i class="fas fa-circle-check"></i> VERIFIED</div>
+                <h4 class="streamer-name">LEGACY DEV TEAM</h4>
+                <p class="streamer-handle">@legacydevteam69</p>
+                <div class="streamer-stats">
+                  <div class="streamer-stat"><i class="fas fa-users"></i>277</div>
+                  <div class="streamer-stat"><i class="fas fa-film"></i> RP Content</div>
+                </div>
+                <a href="https://www.youtube.com/@LegacyDevTeam69" class="streamer-btn" target="_blank"><i
+                    class="fab fa-youtube"></i>Subscribe Now</a>
+              </div>
+            </div>
+
+            <!-- Streamer Card 2 -->
+            <div class="streamer-card">
+              <div class="streamer-card-inner">
+                <div class="streamer-live-badge"><span class="streamer-live-dot"></span> LIVE</div>
+                <div class="streamer-avatar-wrap">
+                  <img src="assets/img/streamers/streamers2.png" alt="Streamer 2" class="streamer-avatar">
+                  <div class="streamer-platform-icon streamer-yt"><i class="fab fa-youtube"></i></div>
+                </div>
+                <div class="streamer-verified"><i class="fas fa-circle-check"></i> VERIFIED</div>
+                <h4 class="streamer-name">DINDONG STREAMING</h4>
+                <p class="streamer-handle">@Dingdong_Gaming</p>
+                <div class="streamer-stats">
+                  <div class="streamer-stat"><i class="fas fa-users"></i>3K</div>
+                  <div class="streamer-stat"><i class="fas fa-film"></i> RP Content</div>
+                </div>
+                <a href="https://www.youtube.com/@Dingdong_Gaming" class="streamer-btn" target="_blank"><i
+                    class="fab fa-youtube"></i>Subscribe Now</a>
+              </div>
+            </div>
+
+            <!-- Streamer Card 3 -->
+            <div class="streamer-card">
+              <div class="streamer-card-inner">
+                <div class="streamer-live-badge"><span class="streamer-live-dot"></span> LIVE</div>
+                <div class="streamer-avatar-wrap">
+                  <img src="assets/img/streamers/streamers3.png" alt="Streamer 3" class="streamer-avatar">
+                  <div class="streamer-platform-icon streamer-yt"><i class="fab fa-youtube"></i></div>
+                </div>
+                <div class="streamer-verified"><i class="fas fa-circle-check"></i> VERIFIED</div>
+                <h4 class="streamer-name">GHOST YT</h4>
+                <p class="streamer-handle">@ghost_yt_581</p>
+                <div class="streamer-stats">
+                  <div class="streamer-stat"><i class="fas fa-users"></i>113</div>
+                  <div class="streamer-stat"><i class="fas fa-film"></i> RP Content</div>
+                </div>
+                <a href="https://www.youtube.com/@ghost_yt_581" class="streamer-btn" target="_blank"><i
+                    class="fab fa-youtube"></i>Subscribe Now</a>
+              </div>
+            </div>
+
+            <!-- Streamer Card 4 -->
+            <div class="streamer-card">
+              <div class="streamer-card-inner">
+                <div class="streamer-live-badge"><span class="streamer-live-dot"></span> LIVE</div>
+                <div class="streamer-avatar-wrap">
+                  <img src="assets/img/streamers/streamers4.png" alt="Streamer 3" class="streamer-avatar">
+                  <div class="streamer-platform-icon streamer-yt"><i class="fab fa-youtube"></i></div>
+                </div>
+                <div class="streamer-verified"><i class="fas fa-circle-check"></i> VERIFIED</div>
+                <h4 class="streamer-name">Yazura PlayZ</h4>
+                <p class="streamer-handle">@YazuraPlayZ</p>
+                <div class="streamer-stats">
+                  <div class="streamer-stat"><i class="fas fa-users"></i>400+</div>
+                  <div class="streamer-stat"><i class="fas fa-film"></i> RP Content</div>
+                </div>
+                <a href="https://www.youtube.com/@YazuraPlayZ" class="streamer-btn" target="_blank"><i
+                    class="fab fa-youtube"></i>Subscribe Now</a>
+              </div>
+            </div>
+
+            <!-- Streamer Card 5 -->
+            <div class="streamer-card">
+              <div class="streamer-card-inner">
+                <div class="streamer-live-badge"><span class="streamer-live-dot"></span> LIVE</div>
+                <div class="streamer-avatar-wrap">
+                  <img src="assets/img/streamers/streamers5.png" alt="Streamer 5" class="streamer-avatar">
+                  <div class="streamer-platform-icon streamer-yt"><i class="fab fa-youtube"></i></div>
+                </div>
+                <div class="streamer-verified"><i class="fas fa-circle-check"></i> VERIFIED</div>
+                <h4 class="streamer-name">Sl_KenG</h4>
+                <p class="streamer-handle">@Sl_KenG</p>
+                <div class="streamer-stats">
+                  <div class="streamer-stat"><i class="fas fa-users"></i>290+</div>
+                  <div class="streamer-stat"><i class="fas fa-film"></i> RP Content</div>
+                </div>
+                <a href="https://www.youtube.com/@Sl_KenG" class="streamer-btn" target="_blank"><i
+                    class="fab fa-youtube"></i>Subscribe Now</a>
+              </div>
+            </div>
+
+            <!-- Streamer Card 6 -->
+            <div class="streamer-card">
+              <div class="streamer-card-inner">
+                <div class="streamer-live-badge"><span class="streamer-live-dot"></span> LIVE</div>
+                <div class="streamer-avatar-wrap">
+                  <img src="assets/img/streamers/streamers6.png" alt="Streamer 6" class="streamer-avatar">
+                  <div class="streamer-platform-icon streamer-yt"><i class="fab fa-youtube"></i></div>
+                </div>
+                <div class="streamer-verified"><i class="fas fa-circle-check"></i> VERIFIED</div>
+                <h4 class="streamer-name">Kasun YT Live</h4>
+                <p class="streamer-handle">@kasunyt_</p>
+                <div class="streamer-stats">
+                  <div class="streamer-stat"><i class="fas fa-users"></i>230+</div>
+                  <div class="streamer-stat"><i class="fas fa-film"></i> RP Content</div>
+                </div>
+                <a href="https://www.youtube.com/@kasunyt_" class="streamer-btn" target="_blank"><i
+                    class="fab fa-youtube"></i>Subscribe Now</a>
+              </div>
+            </div>
+
+            <!-- Streamer Card 7 -->
+            <div class="streamer-card">
+              <div class="streamer-card-inner">
+                <div class="streamer-live-badge"><span class="streamer-live-dot"></span> LIVE</div>
+                <div class="streamer-avatar-wrap">
+                  <img src="assets/img/streamers/streamers7.png" alt="Streamer 7" class="streamer-avatar">
+                  <div class="streamer-platform-icon streamer-yt"><i class="fab fa-youtube"></i></div>
+                </div>
+                <div class="streamer-verified"><i class="fas fa-circle-check"></i> VERIFIED</div>
+                <h4 class="streamer-name">Sl Saniya</h4>
+                <p class="streamer-handle">@slsaniya</p>
+                <div class="streamer-stats">
+                  <div class="streamer-stat"><i class="fas fa-users"></i>880+</div>
+                  <div class="streamer-stat"><i class="fas fa-film"></i> RP Content</div>
+                </div>
+                <a href="https://www.youtube.com/@slsaniya" class="streamer-btn" target="_blank"><i
+                    class="fab fa-youtube"></i>Subscribe Now</a>
+              </div>
+            </div>
+
+            <!-- Streamer Card 8 -->
+            <div class="streamer-card">
+              <div class="streamer-card-inner">
+                <div class="streamer-live-badge"><span class="streamer-live-dot"></span> LIVE</div>
+                <div class="streamer-avatar-wrap">
+                  <img src="assets/img/streamers/streamers8.png" alt="Streamer 8" class="streamer-avatar">
+                  <div class="streamer-platform-icon streamer-yt"><i class="fab fa-youtube"></i></div>
+                </div>
+                <div class="streamer-verified"><i class="fas fa-circle-check"></i> VERIFIED</div>
+                <h4 class="streamer-name">SaNiYa Live</h4>
+                <p class="streamer-handle">@Saniyalk_375</p>
+                <div class="streamer-stats">
+                  <div class="streamer-stat"><i class="fas fa-users"></i>530+</div>
+                  <div class="streamer-stat"><i class="fas fa-film"></i> RP Content</div>
+                </div>
+                <a href="https://www.youtube.com/@Saniyalk_375" class="streamer-btn" target="_blank"><i
+                    class="fab fa-youtube"></i>Subscribe Now</a>
+              </div>
+            </div>
+
+            <!-- Streamer Card 9 -->
+            <div class="streamer-card">
+              <div class="streamer-card-inner">
+                <div class="streamer-live-badge"><span class="streamer-live-dot"></span> LIVE</div>
+                <div class="streamer-avatar-wrap">
+                  <img src="assets/img/streamers/streamers9.png" alt="Streamer 3" class="streamer-avatar">
+                  <div class="streamer-platform-icon streamer-yt"><i class="fab fa-youtube"></i></div>
+                </div>
+                <div class="streamer-verified"><i class="fas fa-circle-check"></i> VERIFIED</div>
+                <h4 class="streamer-name">Black panter SL</h4>
+                <p class="streamer-handle">@Black_Panther_SL</p>
+                <div class="streamer-stats">
+                  <div class="streamer-stat"><i class="fas fa-users"></i>60+</div>
+                  <div class="streamer-stat"><i class="fas fa-film"></i> RP Content</div>
+                </div>
+                <a href="https://www.youtube.com/@Black_Panther_SL" class="streamer-btn" target="_blank"><i
+                    class="fab fa-youtube"></i>Subscribe Now</a>
+              </div>
+            </div>
+
+            <!-- Streamer Card 10 -->
+            <div class="streamer-card">
+              <div class="streamer-card-inner">
+                <div class="streamer-live-badge"><span class="streamer-live-dot"></span> LIVE</div>
+                <div class="streamer-avatar-wrap">
+                  <img src="assets/img/streamers/streamers10.png" alt="Streamer 10" class="streamer-avatar">
+                  <div class="streamer-platform-icon streamer-yt"><i class="fab fa-youtube"></i></div>
+                </div>
+                <div class="streamer-verified"><i class="fas fa-circle-check"></i> VERIFIED</div>
+                <h4 class="streamer-name">Chamil Streaming</h4>
+                <p class="streamer-handle">@chamil_streaming</p>
+                <div class="streamer-stats">
+                  <div class="streamer-stat"><i class="fas fa-users"></i>130+</div>
+                  <div class="streamer-stat"><i class="fas fa-film"></i> RP Content</div>
+                </div>
+                <a href="https://www.youtube.com/@chamil_streaming" class="streamer-btn" target="_blank"><i
+                    class="fab fa-youtube"></i>Subscribe Now</a>
+              </div>
+            </div>
+
+            <!-- Streamer Card 11 -->
+            <div class="streamer-card">
+              <div class="streamer-card-inner">
+                <div class="streamer-live-badge"><span class="streamer-live-dot"></span> LIVE</div>
+                <div class="streamer-avatar-wrap">
+                  <img src="assets/img/streamers/streamers11.png" alt="Streamer 3" class="streamer-avatar">
+                  <div class="streamer-platform-icon streamer-yt"><i class="fab fa-youtube"></i></div>
+                </div>
+                <div class="streamer-verified"><i class="fas fa-circle-check"></i> VERIFIED</div>
+                <h4 class="streamer-name">Hackyi Streams</h4>
+                <p class="streamer-handle">@hackyi_streams</p>
+                <div class="streamer-stats">
+                  <div class="streamer-stat"><i class="fas fa-users"></i>40+</div>
+                  <div class="streamer-stat"><i class="fas fa-film"></i> RP Content</div>
+                </div>
+                <a href="https://www.youtube.com/@hackyi_streams" class="streamer-btn" target="_blank"><i
+                    class="fab fa-youtube"></i>Subscribe Now</a>
+              </div>
+            </div>
+
+            <!-- Streamer Card 12 -->
+            <div class="streamer-card">
+              <div class="streamer-card-inner">
+                <div class="streamer-avatar-wrap">
+                  <img src="assets/img/streamers/streamers1.png" alt="Streamer 1" class="streamer-avatar">
+                  <div class="streamer-platform-icon streamer-fb"><i class="fab fa-facebook"></i></div>
+                </div>
+                <div class="streamer-verified"><i class="fas fa-circle-check"></i> VERIFIED</div>
+                <h4 class="streamer-name">LEGACY DEV TEAM</h4>
+                <p class="streamer-handle">@LegacyDevTeam69</p>
+                <div class="streamer-stats">
+                  <div class="streamer-stat"><i class="fas fa-users"></i> 100+</div>
+                  <div class="streamer-stat"><i class="fas fa-film"></i> RP Content</div>
+                </div>
+                <a href="https://www.facebook.com/share/1GHGvVjoMR/" class="streamer-btn streamer-btn-fb"><i
+                    class="fab fa-facebook"></i> Follow Now</a>
+              </div>
+            </div>
+
+            <!-- Streamer Card 13 -->
+            <div class="streamer-card">
+              <div class="streamer-card-inner">
+                <div class="streamer-live-badge"><span class="streamer-live-dot"></span> LIVE</div>
+                <div class="streamer-avatar-wrap">
+                  <img src="assets/img/streamers/streamers12.png" alt="Streamer 3" class="streamer-avatar">
+                  <div class="streamer-platform-icon streamer-yt"><i class="fab fa-youtube"></i></div>
+                </div>
+                <div class="streamer-verified"><i class="fas fa-circle-check"></i> VERIFIED</div>
+                <h4 class="streamer-name">CHAMMA Gaming</h4>
+                <p class="streamer-handle">@CHAMMAGAMING-z2g</p>
+                <div class="streamer-stats">
+                  <div class="streamer-stat"><i class="fas fa-users"></i>630+</div>
+                  <div class="streamer-stat"><i class="fas fa-film"></i> RP Content</div>
+                </div>
+                <a href="https://www.youtube.com/@CHAMMAGAMING-z2g" class="streamer-btn" target="_blank"><i
+                    class="fab fa-youtube"></i>Subscribe Now</a>
+              </div>
+            </div>
+
+            <!-- Streamer Card 13 -->
+            <div class="streamer-card">
+              <div class="streamer-card-inner">
+                <div class="streamer-live-badge"><span class="streamer-live-dot"></span> LIVE</div>
+                <div class="streamer-avatar-wrap">
+                  <img src="assets/img/streamers/streamers13.png" alt="Streamer 3" class="streamer-avatar">
+                  <div class="streamer-platform-icon streamer-yt"><i class="fab fa-youtube"></i></div>
+                </div>
+                <div class="streamer-verified"><i class="fas fa-circle-check"></i> VERIFIED</div>
+                <h4 class="streamer-name">SD Gaming</h4>
+                <p class="streamer-handle">@SDGaming_2022</p>
+                <div class="streamer-stats">
+                  <div class="streamer-stat"><i class="fas fa-users"></i>1.2K+</div>
+                  <div class="streamer-stat"><i class="fas fa-film"></i> RP Content</div>
+                </div>
+                <a href="https://www.youtube.com/@SDGaming_2022" class="streamer-btn" target="_blank"><i
+                    class="fab fa-youtube"></i>Subscribe Now</a>
+              </div>
+            </div>
+
+
+
+          </div>
+        </div>
+        <button class="streamer-arrow streamer-arrow-next" id="streamerNext" aria-label="Next">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <!-- Carousel Dots -->
+      <div class="streamer-dots" id="streamerDots"></div>
+
+      <!-- Become a streamer CTA -->
+      <div class="streamer-cta reveal">
+        <div class="streamer-cta-inner">
+          <i class="fas fa-video streamer-cta-icon"></i>
+          <div>
+            <h4 class="streamer-cta-title">Want to become a verified streamer?</h4>
+            <p class="streamer-cta-desc">Apply through our Discord and represent Legacy Roleplay as an official content
+              creator.</p>
+          </div>
+          <a href="https://discord.gg/6U53TSn4ud" target="_blank" class="btn-primary"
+            style="border-radius:50px;white-space:nowrap;flex-shrink:0">
+            <i class="fab fa-discord"></i> Apply Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════ JOIN SERVER ══════════════════════════ -->
+  <section id="join">
+    <div class="join-grid">
+      <div class="reveal">
+        <div class="section-label">HOW TO JOIN</div>
+        <div class="section-title">START YOUR <span>JOURNEY</span></div>
+        <p class="section-sub">Follow these steps to connect to LEGACY ROLEPLAY and begin your story.</p>
+        <div class="steps-list">
+          <div class="step-item">
+            <div class="step-num">01</div>
+            <div class="step-info">
+              <h4>Download MTA:SA & GTA:SA</h4>
+              <p>Visit multitheftauto.com and download the MTA:SA client. Install it alongside your GTA:SA installation.
+              </p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">02</div>
+            <div class="step-info">
+              <h4>Watch Video & Setup MTA</h4>
+              <p>Watch The Youtube Video & Completer The Setup Your game Need Step By Step with Install Need.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">03</div>
+            <div class="step-info">
+              <h4>Join Discord</h4>
+              <p>Join the official Discord server to get updates, whitelist access, and community support.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">04</div>
+            <div class="step-info">
+              <h4>Connect &amp; Create Character</h4>
+              <p>Click the Connect button to launch directly into our server, then create your character.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">05</div>
+            <div class="step-info">
+              <h4>Happy Rp</h4>
+              <p>Review our community rules to ensure a fair and immersive experience for everyone.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal join-cta-panel" style="justify-content:center;align-items:center;height:100%">
+        <div class="join-btn-group">
+          <h3>Join MTA:SA</h3>
+          <a href="https://mirror-cdn.multitheftauto.com/mtasa/main/mtasa-1.6.exe" class="btn-fivem"
+            style="border-radius:50px;">
+            <i class="fas fa-gamepad"></i> Download to MTA:SA
+          </a>
+          <a href="https://drive.google.com/file/d/15AjRkNKxyRY7vp9FZUqjkppDD4_3vIJX/view" target="_blank"
+            class="btn-fivem" style="border-radius:50px;">
+            <i class="fab fa-gamepad"></i> Download GTA:SA
+          </a>
+          <a href="https://youtu.be/dP2sPqF1yR0?si=qgdA8ZyPkpg8vDWf" target="_blank" class="btn-yt"
+            style="border-radius:50px;">
+            <i class="fab fa-youtube"></i> How To Setup
+          </a>
+          <div class="ip-copy-row">
+            <span class="ip-text">51.79.163.234:22003</span>
+            <button class="copy-btn" onclick="copyIP()" style="border-radius:50px;">COPY IP</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="glow-line"></div>
+
+  <!-- ══════════════════════════ RULES ══════════════════════════ -->
+  <section id="rules">
+    <div class="container">
+      <div class="reveal" style="text-align:center;margin-bottom:0">
+        <div class="section-label" style="justify-content:center">COMMUNITY GUIDELINES</div>
+        <div class="section-title">SERVER <span>RULES</span></div>
+        <p class="section-sub" style="margin:12px auto 0;text-align:center">All players must read and agree to these
+          rules before playing on LEGACY ROLEPLAY.</p>
+      </div>
+      <div class="rules-container">
+        <div class="rules-download-bar reveal">
+          <h4>Read All Official Rule Documents</h4>
+          <a href="https://docs.google.com/document/d/1gcPWFlke8cNWjJzDk1Q_Zq5Ab88VOW6ONHYQcEFgS2I/edit?usp=sharing"
+            download="discord-rules.pdf" class="btn-download" style="border-radius:50px;">Roleplay Rules</a>
+          <a href="https://docs.google.com/document/d/1gcPWFlke8cNWjJzDk1Q_Zq5Ab88VOW6ONHYQcEFgS2I/edit?usp=sharing"
+            download="server-rules.pdf" class="btn-download" style="border-radius:50px;">Server Rules</a>
+        </div>
+        <div class="rule-section reveal">
+          <div class="rule-section-title">01 — GENERAL CONDUCT</div>
+          <div class="rule-list">
+            <div class="rule-item">
+              <div class="rule-num">1.1</div>
+              <div class="rule-text"><strong>Respect all players</strong> — Harassment, racism, homophobia, or personal
+                attacks will result in an immediate permanent ban.</div>
+            </div>
+            <div class="rule-item">
+              <div class="rule-num">1.2</div>
+              <div class="rule-text"><strong>No metagaming</strong> — Information obtained outside the game cannot be
+                used in roleplay scenarios.</div>
+            </div>
+            <div class="rule-item">
+              <div class="rule-num">1.3</div>
+              <div class="rule-text"><strong>No powergaming</strong> — You cannot force actions on another player
+                without giving them a chance to respond.</div>
+            </div>
+            <div class="rule-item">
+              <div class="rule-num">1.4</div>
+              <div class="rule-text"><strong>Stay in character</strong> — Maintain roleplay at all times while in the
+                server. Use /ooc for out-of-character communication.</div>
+            </div>
+          </div>
+        </div>
+        <div class="rule-section reveal">
+          <div class="rule-section-title">02 — ROLEPLAY STANDARDS</div>
+          <div class="rule-list">
+            <div class="rule-item">
+              <div class="rule-num">2.1</div>
+              <div class="rule-text"><strong>Value your life</strong> — Your character must act as if their life has
+                value. Suicidal RP or unrealistic behavior is prohibited.</div>
+            </div>
+            <div class="rule-item">
+              <div class="rule-num">2.2</div>
+              <div class="rule-text"><strong>New Life Rule</strong> — After death, you forget events that led to your
+                death and cannot return to the same area for 15 minutes.</div>
+            </div>
+            <div class="rule-item">
+              <div class="rule-num">2.3</div>
+              <div class="rule-text"><strong>Realistic roleplay</strong> — All scenarios must be believable. ERP, random
+                deathmatch, and fail RP are bannable offenses.</div>
+            </div>
+          </div>
+        </div>
+        <div class="rule-section reveal">
+          <div class="rule-section-title">03 — CRIMINAL ACTIVITY</div>
+          <div class="rule-list">
+            <div class="rule-item">
+              <div class="rule-num">3.1</div>
+              <div class="rule-text"><strong>Hostage rules</strong> — A minimum of 3 officers must be on duty before
+                taking a hostage or robbing a store.</div>
+            </div>
+            <div class="rule-item">
+              <div class="rule-num">3.2</div>
+              <div class="rule-text"><strong>No cop baiting</strong> — Deliberately provoking law enforcement without RP
+                intent is a bannable offense.</div>
+            </div>
+            <div class="rule-item">
+              <div class="rule-num">3.3</div>
+              <div class="rule-text"><strong>Crew territory rules</strong> — Territory wars must be declared via Discord
+                before initiation. Random shootings are prohibited.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="glow-line"></div>
+  <!-- ══════════════════════════ MANAGEMENT TEAM ══════════════════════════ -->
+  <section id="team" style="background:var(--dark)">
+    <div class="container">
+      <div class="reveal" style="text-align:center;margin-bottom:60px">
+        <div class="section-label" style="justify-content:center">THE PEOPLE BEHIND LEGACY</div>
+        <div class="section-title">MANAGEMENT <span>TEAM</span></div>
+        <p class="section-sub" style="margin:12px auto 0;text-align:center;max-width:560px">Meet the dedicated team that
+          keeps Legacy Roleplay running — from development to administration and community management.</p>
+      </div>
+
+      <!-- Leadership Row -->
+      <div class="team-section-label reveal">LEAD MANAGEMENT</div>
+      <div class="team-grid-featured reveal">
+        <div class="team-card-featured">
+          <div class="team-card-glow"></div>
+          <div class="team-avatar-xl">
+            <img src="assets/img/staff/staff1.png" alt="Legacy Owner" class="team-avatar-img">
+          </div>
+          <div class="team-card-body">
+            <div class="team-badge-role">FOUNDER &amp; CEO</div>
+            <h3 class="team-name-lg">Kalana Nimsara</h3>
+            <p class="team-bio">The visionary behind Legacy Roleplay. Oversees all operations, strategy, and the
+              long-term direction of the community.</p>
+            <div class="team-socials">
+              <a href="#" title="Discord"><i class="fab fa-whatsapp"></i></a>
+              <a href="#" title="Discord"><i class="fab fa-tiktok"></i></a>
+              <a href="#" title="Discord"><i class="fab fa-facebook"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="team-card-featured">
+          <div class="team-card-glow"></div>
+          <div class="team-avatar-xl">
+            <img src="assets/img/staff/staff2.png" alt="Legacy Co-Owner" class="team-avatar-img">
+          </div>
+          <div class="team-card-body">
+            <div class="team-badge-role">CO-FOUNDER</div>
+            <h3 class="team-name-lg">Isuru Udana</h3>
+            <p class="team-bio">Partners with the founder in all major decisions. Manages inter-department coordination
+              and community growth.</p>
+            <div class="team-socials">
+              <a href="#" title="Discord"><i class="fab fa-whatsapp"></i></a>
+              <a href="#" title="Discord"><i class="fab fa-tiktok"></i></a>
+              <a href="#" title="Discord"><i class="fab fa-facebook"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="team-card-featured">
+          <div class="team-card-glow"></div>
+          <div class="team-avatar-xl">
+            <img src="assets/img/staff/staff3.png" alt="Head of Dev Team" class="team-avatar-img">
+          </div>
+          <div class="team-card-body">
+            <div class="team-badge-role">DIRECTOR</div>
+            <h3 class="team-name-lg">Vihanga Gagnatharu</h3>
+            <p class="team-bio">Leads the Legacy Dev Team. Responsible for all custom scripts, server systems, and
+              technical infrastructure.</p>
+            <div class="team-socials">
+              <a href="#" title="Discord"><i class="fab fa-whatsapp"></i></a>
+              <a href="#" title="Discord"><i class="fab fa-tiktok"></i></a>
+              <a href="#" title="Discord"><i class="fab fa-facebook"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="team-card-featured">
+          <div class="team-card-glow"></div>
+          <div class="team-avatar-xl">
+            <img src="assets/img/staff/staff4.png" alt="Head of Dev Team" class="team-avatar-img">
+          </div>
+          <div class="team-card-body">
+            <div class="team-badge-role">LEAD DEVELOPER</div>
+            <h3 class="team-name-lg">Uditha Manohara</h3>
+            <p class="team-bio">Leads the Legacy Dev Team. Responsible for all custom scripts, server systems, and
+              technical infrastructure.</p>
+            <div class="team-socials">
+              <a href="#" title="Discord"><i class="fab fa-whatsapp"></i></a>
+              <a href="#" title="Discord"><i class="fab fa-tiktok"></i></a>
+              <a href="#" title="Discord"><i class="fab fa-facebook"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="team-card-featured">
+          <div class="team-card-glow"></div>
+          <div class="team-avatar-xl">
+            <img src="assets/img/staff/staff5.png" alt="Head of Dev Team" class="team-avatar-img">
+          </div>
+          <div class="team-card-body">
+            <div class="team-badge-role">DEVELOPER</div>
+            <h3 class="team-name-lg">Chanthula Thejan</h3>
+            <p class="team-bio">Leads the Legacy Dev Team. Responsible for all custom scripts, server systems, and
+              technical infrastructure.</p>
+            <div class="team-socials">
+              <a href="#" title="Discord"><i class="fab fa-whatsapp"></i></a>
+              <a href="#" title="Discord"><i class="fab fa-tiktok"></i></a>
+              <a href="#" title="Discord"><i class="fab fa-facebook"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="team-card-featured">
+          <div class="team-card-glow"></div>
+          <div class="team-avatar-xl">
+            <img src="assets/img/staff/staff6.png" alt="Head of Dev Team" class="team-avatar-img">
+          </div>
+          <div class="team-card-body">
+            <div class="team-badge-role">LEAD MANAGEMENT</div>
+            <h3 class="team-name-lg">GINETH FERNANDO</h3>
+            <p class="team-bio">Leads the Legacy Dev Team. Responsible for all custom scripts, server systems, and
+              technical infrastructure.</p>
+            <div class="team-socials">
+              <a href="#" title="Discord"><i class="fab fa-whatsapp"></i></a>
+              <a href="#" title="Discord"><i class="fab fa-tiktok"></i></a>
+              <a href="#" title="Discord"><i class="fab fa-facebook"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Row -->
+      <div class="team-section-label reveal" style="margin-top:56px">ADMINISTRATION</div>
+      <div class="team-grid reveal">
+        <div class="team-card">
+          <div class="team-avatar"><img src="assets/img/staff/staff7.png" alt="Senior Administrator"
+              class="team-avatar-img"></div>
+          <div class="team-role">HEAD MANAGEMENT</div>
+          <div class="team-name">Kasun Dhananjaya</div>
+          <div class="team-desc">Oversees all administrative actions, ban appeals, and major community disciplinary
+            decisions.</div>
+          <div class="team-socials">
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar"><img src="assets/img/staff/staff8.png" alt="Senior Administrator"
+              class="team-avatar-img"></div>
+          <div class="team-role">HEAD MANAGEMENT</div>
+          <div class="team-name">Theekshana Saranga</div>
+          <div class="team-desc">Oversees all administrative actions, ban appeals, and major community disciplinary
+            decisions.</div>
+          <div class="team-socials">
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar"><img src="assets/img/staff/staff9.png" alt="Senior Administrator"
+              class="team-avatar-img"></div>
+          <div class="team-role">HEAD MANAGEMENT</div>
+          <div class="team-name">Thisura Dilanka</div>
+          <div class="team-desc">Oversees all administrative actions, ban appeals, and major community disciplinary
+            decisions.</div>
+          <div class="team-socials">
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar"><img src="assets/img/staff/staff10.png" alt="Senior Administrator"
+              class="team-avatar-img"></div>
+          <div class="team-role">SERVER SUPERVISOR</div>
+          <div class="team-name">Isara Jayawardhana</div>
+          <div class="team-desc">Oversees all administrative actions, ban appeals, and major community disciplinary
+            decisions.</div>
+          <div class="team-socials">
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar"><img src="assets/img/staff/staff11.png" alt="Senior Administrator"
+              class="team-avatar-img"></div>
+          <div class="team-role">SERVER SUPERVISOR</div>
+          <div class="team-name">Kalana Samarathungha</div>
+          <div class="team-desc">Oversees all administrative actions, ban appeals, and major community disciplinary
+            decisions.</div>
+          <div class="team-socials">
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar"><img src="assets/img/staff/staff12.png" alt="Senior Administrator"
+              class="team-avatar-img"></div>
+          <div class="team-role">SERVER SUPERVISOR</div>
+          <div class="team-name">Dinal Munazingha</div>
+          <div class="team-desc">Oversees all administrative actions, ban appeals, and major community disciplinary
+            decisions.</div>
+          <div class="team-socials">
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar"><img src="assets/img/staff/staff13.png" alt="Administrator" class="team-avatar-img">
+          </div>
+          <div class="team-role">SENIOR MANAGEMENT</div>
+          <div class="team-name">Ashen Saranga</div>
+          <div class="team-desc">Handles player reports, moderation tickets, and assists with whitelist review
+            processes.</div>
+          <div class="team-socials">
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar"><img src="assets/img/staff/staff14.png" alt="Administrator" class="team-avatar-img">
+          </div>
+          <div class="team-role">SENIOR MANAGEMENT</div>
+          <div class="team-name">Tharuka Nimnal</div>
+          <div class="team-desc">Handles player reports, moderation tickets, and assists with whitelist review
+            processes.</div>
+          <div class="team-socials">
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar"><img src="assets/img/staff/staff15.png" alt="Dev Team Member"
+              class="team-avatar-img">
+          </div>
+          <div class="team-role">JUNIOR MANAGEMENT</div>
+          <div class="team-name">Oshitha Paris</div>
+          <div class="team-desc">Builds and maintains custom MTA:SA resources, integrations, and server-side game logic.
+          </div>
+          <div class="team-socials">
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar"><img src="assets/img/staff/staff16.png" alt="Dev Team Member"
+              class="team-avatar-img">
+          </div>
+          <div class="team-role">JUNIOR MANAGEMENT</div>
+          <div class="team-name">Pasindu Gimhara</div>
+          <div class="team-desc">Builds and maintains custom MTA:SA resources, integrations, and server-side game logic.
+          </div>
+          <div class="team-socials">
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar"><img src="assets/img/staff/staff17.png" alt="Dev Team Member"
+              class="team-avatar-img">
+          </div>
+          <div class="team-role">JUNIOR MODERATOR</div>
+          <div class="team-name">Sethula Dineth</div>
+          <div class="team-desc">Builds and maintains custom MTA:SA resources, integrations, and server-side game logic.
+          </div>
+          <div class="team-socials">
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar"><img src="assets/img/staff/staff18.png" alt="Dev Team Member"
+              class="team-avatar-img">
+          </div>
+          <div class="team-role">JUNIOR MODERATOR</div>
+          <div class="team-name">Ayush Dissanayake</div>
+          <div class="team-desc">Builds and maintains custom MTA:SA resources, integrations, and server-side game logic.
+          </div>
+          <div class="team-socials">
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar"><img src="assets/img/staff/staff19.png" alt="UI / Media Designer"
+              class="team-avatar-img"></div>
+          <div class="team-role">DISCORD DEVELOPER</div>
+          <div class="team-name">Carlos</div>
+          <div class="team-desc">Creates all in-game UIs, website designs, social media assets, and visual identity for
+            Legacy RP.</div>
+          <div class="team-socials">
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar"><img src="assets/img/staff/staff20.png" alt="Community Support"
+              class="team-avatar-img"></div>
+          <div class="team-role">MUSIC DIRECTOR</div>
+          <div class="team-name">Pasindu Shehara</div>
+          <div class="team-desc">First point of contact for player support, onboarding new members, and managing Discord
+            tickets.</div>
+          <div class="team-socials">
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Join Team CTA -->
+      <div class="team-join-cta reveal">
+        <div class="team-join-inner">
+          <div class="team-join-icon"><i class="fas fa-user-plus"></i></div>
+          <div class="team-join-text">
+            <h3 class="team-join-title">Want to Join the Team?</h3>
+            <p class="team-join-desc">We are always looking for passionate developers, moderators, and community
+              builders. Apply through our Discord and become part of the Legacy family.</p>
+          </div>
+          <a href="https://discord.gg/6U53TSn4ud" target="_blank" class="btn-primary team-join-btn"><i
+              class="fab fa-discord"></i> Apply on Discord</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="glow-line"></div>
+  <!-- ══════════════════════════ OUR PARTNERS ══════════════════════════ -->
+  <section id="partners">
+    <div class="container">
+      <div class="reveal" style="text-align:center">
+        <div class="section-label" style="justify-content:center">TRUSTED BY THE COMMUNITY</div>
+        <div class="section-title">OUR <span>PARTNERS</span></div>
+        <p class="section-sub" style="margin:12px auto 0;text-align:center;max-width:560px">The brands, creators, and
+          communities who support Legacy Roleplay.</p>
+      </div>
+
+      <div class="partners-marquee-wrap reveal">
+        <div class="partners-track" id="partnersTrack">
+          <!-- Group 1 -->
+          <div class="partner-logo-item"><img src="assets/img/partners/lunexa.png" alt="Partner 1"></div>
+          <div class="partner-logo-item"><img src="assets/img/partners/warpx.png" alt="Partner 2"></div>
+          <div class="partner-logo-item"><img src="assets/img/partners/Yaka.png" alt="Partner 3"></div>
+          <div class="partner-logo-item"><img src="assets/img/partners/Yazura.png" alt="Partner 4"></div>
+          <div class="partner-logo-item"><img src="assets/img/partners/paralela.png" alt="Partner 1"></div>
+          <div class="partner-logo-item"><img src="assets/img/partners/ng.png" alt="Partner 2"></div>
+          <div class="partner-logo-item"><img src="assets/img/partners/Yaka.png" alt="Partner 3"></div>
+          <div class="partner-logo-item"><img src="assets/img/partners/Yazura.png" alt="Partner 4"></div>
+          <!-- Group 2 (duplicate for seamless loop) -->
+          <div class="partner-logo-item"><img src="assets/img/partners/lunexa.png" alt="Partner 1"></div>
+          <div class="partner-logo-item"><img src="assets/img/partners/warpx.png" alt="Partner 2"></div>
+          <div class="partner-logo-item"><img src="assets/img/partners/paralela.png" alt="Partner 3"></div>
+          <div class="partner-logo-item"><img src="assets/img/partners/ng.png" alt="Partner 4"></div>
+          <div class="partner-logo-item"><img src="assets/img/partners/lunexa.png" alt="Partner 1"></div>
+          <div class="partner-logo-item"><img src="assets/img/partners/warpx.png" alt="Partner 2"></div>
+          <div class="partner-logo-item"><img src="assets/img/partners/Yaka.png" alt="Partner 3"></div>
+          <div class="partner-logo-item"><img src="assets/img/partners/Yazura.png" alt="Partner 4"></div>
+        </div>
+      </div>
+
+      <div class="partners-cta reveal">
+        <p>Interested in partnering with Legacy Roleplay?</p>
+        <a href="https://discord.gg/6U53TSn4ud" target="_blank" class="btn-secondary" style="border-radius:50px;">
+          <i class="fab fa-discord"></i> Get In Touch
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="glow-line"></div>
+
+  <!-- ══════════════════════════ SUPPORTER PACKAGES ══════════════════════════ -->
+  <section id="supporters" style="background:var(--black)">
+    <div class="container">
+      <div class="reveal" style="text-align:center;margin-bottom:0">
+        <div class="section-label" style="justify-content:center">SUPPORT THE SERVER</div>
+        <div class="section-title">SUPPORTER <span>PACKAGES</span></div>
+        <p class="section-sub" style="margin:12px auto 0;text-align:center;max-width:600px">Whether you're looking for
+          premium vehicles, VIP benefits, custom content, or exclusive supporter perks, there's a package for
+          everyone!</p>
+      </div>
+
+      <p class="supporters-intro reveal">Choose the tier that fits you best — every package directly supports the
+        continued development of LEGACY ROLEPLAY.</p>
+
+      <!-- Package Cards -->
+      <div class="supporters-grid">
+
+        <!-- GOLD -->
+        <div class="supporter-card supporter-card-gold reveal">
+          <div class="supporter-card-top-bar"></div>
+          <div class="supporter-card-header">
+            <div class="supporter-tier-icon"><i class="fas fa-medal"></i></div>
+            <div class="supporter-tier-name">Supporter Gold</div>
+            <div class="supporter-price-wrap">
+              <span class="supporter-price-currency">$</span>
+              <span class="supporter-price-amount">10</span>
+            </div>
+            <div class="supporter-price-note">ONE-TIME PAYMENT</div>
+          </div>
+          <div class="supporter-divider"></div>
+          <ul class="supporter-perks">
+            <li class="supporter-perk-item"><span class="supporter-perk-icon"><i class="fas fa-check"></i></span> Addon
+              Vehicle (30 Days)</li>
+            <li class="supporter-perk-item"><span class="supporter-perk-icon"><i class="fas fa-check"></i></span>
+              Custom Number Plate</li>
+            <li class="supporter-perk-item"><span class="supporter-perk-icon"><i class="fas fa-check"></i></span> Gold
+              Supporter Discord Role</li>
+            <li class="supporter-perk-item"><span class="supporter-perk-icon"><i class="fas fa-check"></i></span> VIP
+              Apartment (30 Days)</li>
+            <li class="supporter-perk-item"><span class="supporter-perk-icon"><i class="fas fa-check"></i></span> 50%
+              OFF PDM Vehicle (1 Vehicle)</li>
+          </ul>
+          <div class="supporter-card-footer">
+            <a href="https://discord.gg/6U53TSn4ud" target="_blank" class="supporter-btn supporter-btn-gold">
+              <i class="fab fa-discord"></i> Get Gold
+            </a>
+          </div>
+        </div>
+
+        <!-- DIAMOND -->
+        <div class="supporter-card supporter-card-diamond reveal">
+          <span class="supporter-popular-badge">MOST POPULAR</span>
+          <div class="supporter-card-top-bar"></div>
+          <div class="supporter-card-header">
+            <div class="supporter-tier-icon"><i class="fas fa-gem"></i></div>
+            <div class="supporter-tier-name">Supporter Diamond</div>
+            <div class="supporter-price-wrap">
+              <span class="supporter-price-currency">$</span>
+              <span class="supporter-price-amount">30</span>
+            </div>
+            <div class="supporter-price-note">ONE-TIME PAYMENT</div>
+          </div>
+          <div class="supporter-divider"></div>
+          <ul class="supporter-perks">
+            <li class="supporter-perk-item"><span class="supporter-perk-icon"><i class="fas fa-check"></i></span> Addon
+              Vehicle (30 Days)</li>
+            <li class="supporter-perk-item"><span class="supporter-perk-icon"><i class="fas fa-check"></i></span>
+              Custom Number Plate</li>
+            <li class="supporter-perk-item"><span class="supporter-perk-icon"><i class="fas fa-check"></i></span>
+              Diamond Supporter Discord Role</li>
+            <li class="supporter-perk-item"><span class="supporter-perk-icon"><i class="fas fa-check"></i></span> VIP
+              Apartment (30 Days)</li>
+            <li class="supporter-perk-item"><span class="supporter-perk-icon"><i class="fas fa-check"></i></span> 50%
+              OFF PDM Vehicle</li>
+            <li class="supporter-perk-item"><span class="supporter-perk-icon"><i class="fas fa-check"></i></span>
+              Custom Clothing Skin</li>
+            <li class="supporter-perk-item"><span class="supporter-perk-icon"><i class="fas fa-check"></i></span>
+              Priority Support &amp; Special Access</li>
+          </ul>
+          <div class="supporter-card-footer">
+            <a href="https://discord.gg/6U53TSn4ud" target="_blank" class="supporter-btn supporter-btn-diamond">
+              <i class="fab fa-discord"></i> Get Diamond
+            </a>
+          </div>
+        </div>
+
+        <!-- MAX -->
+        <div class="supporter-card supporter-card-max reveal">
+          <div class="supporter-card-top-bar"></div>
+          <div class="supporter-card-header">
+            <div class="supporter-tier-icon"><i class="fas fa-crown"></i></div>
+            <div class="supporter-tier-name">Supporter Max</div>
+            <div class="supporter-price-wrap">
+              <span class="supporter-price-currency">$</span>
+              <span class="supporter-price-amount">75</span>
+            </div>
+            <div class="supporter-price-note">ONE-TIME PAYMENT</div>
+          </div>
+          <div class="supporter-divider"></div>
+          <ul class="supporter-perks">
+            <li class="supporter-perk-item"><span class="supporter-perk-icon"><i class="fas fa-check"></i></span>
+              Custom Business Request (Map / Model / Etc.)</li>
+            <li class="supporter-perk-item"><span class="supporter-perk-icon"><i class="fas fa-check"></i></span>
+              Exclusive Weapon Skin</li>
+            <li class="supporter-perk-item"><span class="supporter-perk-icon"><i class="fas fa-check"></i></span>
+              Custom Number Plate</li>
+            <li class="supporter-perk-item"><span class="supporter-perk-icon"><i class="fas fa-check"></i></span> Addon
+              Vehicle</li>
+            <li class="supporter-perk-item"><span class="supporter-perk-icon"><i class="fas fa-check"></i></span> Max
+              Supporter Discord Role</li>
+            <li class="supporter-perk-item"><span class="supporter-perk-icon"><i class="fas fa-check"></i></span>
+              Private VIP Apartment</li>
+            <li class="supporter-perk-item"><span class="supporter-perk-icon"><i class="fas fa-check"></i></span> IC
+              Money – $2,500,000</li>
+            <li class="supporter-perk-item"><span class="supporter-perk-icon"><i class="fas fa-check"></i></span>
+              Luxury Vehicle (1 Vehicle)</li>
+            <li class="supporter-perk-item"><span class="supporter-perk-icon"><i class="fas fa-check"></i></span>
+              Priority Support &amp; Special Access</li>
+          </ul>
+          <div class="supporter-card-footer">
+            <a href="https://discord.gg/6U53TSn4ud" target="_blank" class="supporter-btn supporter-btn-max">
+              <i class="fab fa-discord"></i> Get Max
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Why become a supporter -->
+      <div class="supporters-why reveal">
+        <div class="supporters-why-title">WHY BECOME A <span>SUPPORTER?</span></div>
+        <div class="supporters-why-grid">
+          <div class="supporters-why-item">
+            <div class="supporters-why-icon"><i class="fas fa-gift"></i></div>
+            <div class="supporters-why-label">Exclusive Roleplay Rewards</div>
+          </div>
+          <div class="supporters-why-item">
+            <div class="supporters-why-icon"><i class="fas fa-car"></i></div>
+            <div class="supporters-why-label">Premium Vehicles &amp; Properties</div>
+          </div>
+          <div class="supporters-why-item">
+            <div class="supporters-why-icon"><i class="fas fa-crown"></i></div>
+            <div class="supporters-why-label">VIP Community Benefits</div>
+          </div>
+          <div class="supporters-why-item">
+            <div class="supporters-why-icon"><i class="fas fa-bolt"></i></div>
+            <div class="supporters-why-label">Faster Staff Assistance</div>
+          </div>
+          <div class="supporters-why-item">
+            <div class="supporters-why-icon"><i class="fas fa-server"></i></div>
+            <div class="supporters-why-label">Support Future Server Development</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact / How to purchase -->
+      <div class="supporters-contact reveal">
+        <div class="supporters-contact-title">Interested in a package? Contact a Staff Member or Open a Supporter
+          Ticket</div>
+        <div class="supporters-contact-row">
+          <div class="supporters-contact-card">
+            <div class="supporters-contact-icon"><i class="fab fa-whatsapp"></i></div>
+            <div class="supporters-contact-info">
+              <div class="supporters-contact-name">Vihanga</div>
+              <div class="supporters-contact-num">076 788 1537</div>
+            </div>
+          </div>
+          <div class="supporters-contact-card">
+            <div class="supporters-contact-icon"><i class="fab fa-whatsapp"></i></div>
+            <div class="supporters-contact-info">
+              <div class="supporters-contact-name">Kalana</div>
+              <div class="supporters-contact-num">071 246 7401</div>
+            </div>
+          </div>
+          <div class="supporters-contact-card">
+            <div class="supporters-contact-icon"><i class="fab fa-whatsapp"></i></div>
+            <div class="supporters-contact-info">
+              <div class="supporters-contact-name">Isuru</div>
+              <div class="supporters-contact-num">077 965 3512</div>
+            </div>
+          </div>
+        </div>
+        <a href="https://discord.com/channels/1010425025536458793/1428984177415553095/1428985030960484484"
+          target="_blank" class="btn-primary" style="border-radius:50px;margin-bottom:28px">
+          <i class="fab fa-discord"></i> Open Supporter Ticket
+        </a>
+        <div class="supporters-note">
+          <strong>Important:</strong> After transferring the payment, you are required to send the payment receipt to
+          our staff team for verification. Please keep your receipt until your package has been processed. Thank you
+          for supporting Legacy Roleplay and helping us build the best roleplay experience possible.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="glow-line"></div>
+
+  <!-- ══════════════════════════ GALLERY ══════════════════════════ -->
+  <section id="gallery" style="background:var(--black)">
+    <div class="container">
+      <div class="reveal" style="text-align:center;margin-bottom:48px">
+        <div class="section-label" style="justify-content:center">SCREENSHOTS</div>
+        <div class="section-title">IN-GAME <span>GALLERY</span></div>
+        <p class="section-sub" style="margin:12px auto 0;text-align:center;max-width:500px">
+          Real moments from the streets of Legacy Roleplay. Every screenshot tells a story.
+        </p>
+      </div>
+
+      <!-- Gallery Slider -->
+      <div class="gallery-slider-wrap reveal">
+        <!-- Main Featured Slide -->
+        <div class="gallery-slider-main" id="galleryMain">
+          <div class="gallery-slide active" data-label="Downtown at Night">
+            <img src="assets/img/gallery/gallery1.jpg" alt="Downtown at Night" class="gallery-slide-img">
+          </div>
+          <div class="gallery-slide" data-label="Modern Vehicles">
+            <img src="assets/img/gallery/gallery2.jpg" alt="Modern Vehicles" class="gallery-slide-img">
+          </div>
+          <div class="gallery-slide" data-label="Random Click">
+            <img src="assets/img/gallery/gallery3.jpg" alt="Random Click" class="gallery-slide-img">
+          </div>
+          <div class="gallery-slide" data-label="Night Club">
+            <img src="assets/img/gallery/gallery4.jpg" alt="Night Club" class="gallery-slide-img">
+          </div>
+          <div class="gallery-slide" data-label="Police Chase">
+            <img src="assets/img/gallery/gallery5.jpg" alt="Police Chase" class="gallery-slide-img">
+          </div>
+          <div class="gallery-slide" data-label="Street Race">
+            <img src="assets/img/gallery/gallery6.jpg" alt="Street Race" class="gallery-slide-img">
+          </div>
+          <div class="gallery-slide" data-label="Bank Heist">
+            <img src="assets/img/gallery/gallery7.jpg" alt="Bank Heist" class="gallery-slide-img">
+          </div>
+          <div class="gallery-slide" data-label="Crew War">
+            <img src="assets/img/gallery/gallery8.jpg" alt="Crew War" class="gallery-slide-img">
+          </div>
+
+          <!-- Slide UI Overlay -->
+          <div class="gallery-slide-overlay">
+            <div class="gallery-slide-label-wrap">
+              <span class="gallery-slide-counter" id="galleryCounter">01 / 08</span>
+              <span class="gallery-slide-label" id="galleryLabel">Downtown at Night</span>
+            </div>
+            <div class="gallery-slide-controls">
+              <button class="gallery-ctrl-btn" id="galleryPrev"><i class="fas fa-arrow-left"></i></button>
+              <button class="gallery-ctrl-btn" id="galleryPlay" title="Auto Play"><i class="fas fa-play"></i></button>
+              <button class="gallery-ctrl-btn" id="galleryNext"><i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="gallery-progress-bar">
+            <div class="gallery-progress-fill" id="galleryProgress"></div>
+          </div>
+        </div>
+
+        <!-- Thumbnails Strip -->
+        <div class="gallery-thumbs" id="galleryThumbs">
+          <div class="gallery-thumb active" data-index="0">
+            <img src="assets/img/gallery/gallery1.jpg" alt="Downtown at Night">
+            <div class="gallery-thumb-label">Downtown at Night</div>
+          </div>
+          <div class="gallery-thumb" data-index="1">
+            <img src="assets/img/gallery/gallery2.jpg" alt="Modern Vehicles">
+            <div class="gallery-thumb-label">Modern Vehicles</div>
+          </div>
+          <div class="gallery-thumb" data-index="2">
+            <img src="assets/img/gallery/gallery3.jpg" alt="Random Click">
+            <div class="gallery-thumb-label">Random Click</div>
+          </div>
+          <div class="gallery-thumb" data-index="3">
+            <img src="assets/img/gallery/gallery4.jpg" alt="Night Club">
+            <div class="gallery-thumb-label">Night Club</div>
+          </div>
+          <div class="gallery-thumb" data-index="4">
+            <img src="assets/img/gallery/gallery5.jpg" alt="Police Chase">
+            <div class="gallery-thumb-label">Police Chase</div>
+          </div>
+          <div class="gallery-thumb" data-index="5">
+            <img src="assets/img/gallery/gallery6.jpg" alt="Street Race">
+            <div class="gallery-thumb-label">Street Race</div>
+          </div>
+          <div class="gallery-thumb" data-index="6">
+            <img src="assets/img/gallery/gallery7.jpg" alt="Bank Heist">
+            <div class="gallery-thumb-label">Bank Heist</div>
+          </div>
+          <div class="gallery-thumb" data-index="7">
+            <img src="assets/img/gallery/gallery8.jpg" alt="Crew War">
+            <div class="gallery-thumb-label">Crew War</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════ FOOTER ══════════════════════════ -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="footer-logo-link">
+          <img src="assets/img/logoN.png" alt="Legacy Roleplay" class="footer-logo-img">
+          <span class="footer-logo-text">LEGACY<span class="footer-logo-accent">ROLEPLAY</span></span>
+        </a>
+        <p class="footer-desc">Sri Lanka's most advanced MTA:SA roleplay experience. Write your story and shape the
+          city.</p>
+        <div class="footer-social">
+          <a href="https://discord.gg/yourserver" class="footer-social-icon" title="Discord"><i
+              class="fab fa-discord"></i></a>
+          <a href="https://www.tiktok.com/@legacydevteam" class="footer-social-icon" title="TikTok"><i
+              class="fab fa-tiktok"></i></a>
+          <a href="https://www.youtube.com/@LegacyDevTeam69" class="footer-social-icon" title="YouTube"><i
+              class="fab fa-youtube"></i></a>
+        </div>
+        <div class="footer-server-status">
+          <span class="footer-status-dot"></span>
+          <span class="footer-status-text">Server Online · mtasa://51.79.163.234:22003</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="#join"><i class="fas fa-chevron-right"></i> Join Server</a></li>
+          <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+          <li><a href="#gallery"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <ul>
+          <li><a href="#rules"><i class="fas fa-chevron-right"></i> Rules</a></li>
+          <li><a href="#team"><i class="fas fa-chevron-right"></i> Our Team</a></li>
+          <li><a href="#partners"><i class="fas fa-chevron-right"></i> Partners</a></li>
+          <li><a href="#supporters"><i class="fas fa-chevron-right"></i> Supporters</a></li>
+          <li><a href="#follow"><i class="fas fa-chevron-right"></i> Follow Us</a></li>
+          <li><a href="#streamers"><i class="fas fa-chevron-right"></i> Streamers</a></li>
+          <li><a href="#applications"><i class="fas fa-chevron-right"></i> Apply Now</a></li>
+          <li><a href="https://discord.gg/6U53TSn4ud" target="_blank"><i class="fab fa-discord"></i> Discord</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Cookie Policy</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> DMCA</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 <span>LEGACY ROLEPLAY</span>. All rights reserved.</div>
+      <div class="footer-copy">Developed By Lunexa Software<span>>: iTzmE VIhanGa</span></div>
+    </div>
+  </footer>
+
+  <script src="assets/script/script.js"></script>
+
+</body>
+
+</html>
